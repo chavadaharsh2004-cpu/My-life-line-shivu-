@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For My Shivu ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        overflow-x: hidden;
+        background: linear-gradient(135deg, #ff9ecb, #ffd6e8);
+        text-align: center;
+        padding: 20px;
+    }
+
+    /* Floating Hearts Animation */
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        color: #ff1474;
+        font-size: 20px;
+        animation: floatUp 5s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-700px) scale(1.8);
+            opacity: 0;
+        }
+    }
+
+    /* Card Style */
+    .card {
+        background: white;
+        padding: 20px;
+        border-radius: 16px;
+        width: 90%;
+        max-width: 420px;
+        margin: auto;
+        margin-top: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+        animation: fadeIn 1s ease;
+    }
+
+    .btn {
+        background: #ff1a75;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 10px;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 15px;
+        font-size: 18px;
+        font-weight: bold;
+        box-shadow: 0 4px 10px rgba(255, 26, 117, 0.5);
+    }
+
+    #letter {
+        display: none;
+    }
+
+    #special {
+        display: none;
+        font-size: 20px;
+        font-weight: bold;
+        color: #ff007f;
+        margin-top: 15px;
+        animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+<script>
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (20 + Math.random() * 20) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }, 400);
+</script>
+
+<!-- MAIN CARD -->
+<div class="card" id="card1">
+    <h2>Hey My Princess Shivu 💕</h2>
+    <p>I made something beautiful just for you…</p>
+    <a class="btn" onclick="openHeart()">Open My Heart ✨</a>
+</div>
+
+<!-- HIDDEN LETTER CARD -->
+<div id="letter" class="card">
+    <h2>Your Love Letter 💌</h2>
+    <p>
+        My sweetest baby,<br><br>
+        You're the one who makes my world soft, peaceful and full of happiness.<br>
+        Every moment with you feels like magic, and I want this forever. 💕
+    </p>
+
+    <p id="special">My life line, my sweetheart, my wife — Shivu ❤️</p>
+</div>
+
+<script>
+    function openHeart() {
+        document.getElementById("letter").style.display = "block";
+
+        setTimeout(() => {
+            document.getElementById("special").style.display = "block";
+        }, 700);
+
+        window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: "smooth"
+        });
+    }
+</script>
+
+</body>
+</html>
